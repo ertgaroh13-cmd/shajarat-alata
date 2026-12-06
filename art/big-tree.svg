@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" class="art art-bigtree" role="img" aria-label="شجرة العطاء الكبيرة">
+  <!-- شجرة العطاء الكبيرة: الكود يضيف أوراق الوعود داخل bt-leaves والأزهار داخل bt-flowers
+       (منطقة التاج تقريبًا: مركز 200,140 ونصف قطر 150×100) -->
+  <style>
+    .bt-crown{transform-box:fill-box;transform-origin:50% 100%;animation:bt-sway 5s ease-in-out infinite}
+    @keyframes bt-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+    .bt-glow{transform-box:fill-box;transform-origin:center;animation:bt-glow 3.5s ease-in-out infinite}
+    @keyframes bt-glow{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:.9;transform:scale(1.03)}}
+    .bt-leaf{transform-box:fill-box;transform-origin:50% 100%}
+    .bt-leaf.is-new{animation:bt-pop .7s cubic-bezier(.3,1.7,.5,1) both}
+    .bt-flower{transform-box:fill-box;transform-origin:center;animation:bt-pop .6s cubic-bezier(.3,1.7,.5,1) both, bt-spin 8s linear .6s infinite}
+    @keyframes bt-pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+    @keyframes bt-spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.bt-crown,.bt-glow,.bt-flower{animation:none}}
+  </style>
+  <defs>
+    <radialGradient id="bt-glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FBE3A0" stop-opacity=".8"/><stop offset="1" stop-color="#FBE3A0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bt-trunkG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7A4E25"/><stop offset=".5" stop-color="#A9764B"/><stop offset="1" stop-color="#7A4E25"/>
+    </linearGradient>
+    <g id="bt-leafShape">
+      <path d="M0 0 C-9 -6 -10 -18 0 -26 C10 -18 9 -6 0 0Z"/>
+      <path d="M0 -2 V-22" stroke="#E8F7EE" stroke-width="1.4" fill="none" opacity=".8"/>
+    </g>
+    <g id="bt-flowerShape">
+      <circle cx="0" cy="-6" r="5" fill="#E0457B"/><circle cx="5.7" cy="-1.9" r="5" fill="#E0457B"/>
+      <circle cx="3.5" cy="4.9" r="5" fill="#E0457B"/><circle cx="-3.5" cy="4.9" r="5" fill="#E0457B"/>
+      <circle cx="-5.7" cy="-1.9" r="5" fill="#E0457B"/><circle r="3.5" fill="#C9A15A"/>
+    </g>
+  </defs>
+
+  <ellipse class="bt-glow" cx="200" cy="150" rx="190" ry="140" fill="url(#bt-glowG)"/>
+
+  <!-- الأرض -->
+  <ellipse cx="200" cy="336" rx="170" ry="20" fill="#8BC79E" opacity=".55"/>
+  <ellipse cx="200" cy="334" rx="120" ry="12" fill="#6FB386" opacity=".6"/>
+
+  <!-- الجذع والأغصان -->
+  <path d="M176 336 C184 300 182 260 186 220 L214 220 C218 260 216 300 224 336Z" fill="url(#bt-trunkG)"/>
+  <path d="M168 336 Q186 326 190 316 M232 336 Q214 326 210 316" stroke="#7A4E25" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g class="bt-crown">
+    <g stroke="#8A5A2B" stroke-linecap="round" fill="none">
+      <path d="M192 230 C170 200 130 190 96 170" stroke-width="12"/>
+      <path d="M208 230 C232 200 270 188 304 168" stroke-width="12"/>
+      <path d="M200 226 C198 190 200 150 200 110" stroke-width="12"/>
+      <path d="M140 188 C130 160 120 140 110 118" stroke-width="7"/>
+      <path d="M262 186 C272 160 282 140 292 118" stroke-width="7"/>
+    </g>
+    <!-- التاج بألوان مائية -->
+    <g opacity=".92">
+      <circle cx="200" cy="100" r="72" fill="#42A777"/>
+      <circle cx="120" cy="140" r="62" fill="#55BC89"/>
+      <circle cx="280" cy="140" r="62" fill="#55BC89"/>
+      <circle cx="160" cy="70" r="46" fill="#7DD3A0" opacity=".8"/>
+      <circle cx="248" cy="74" r="46" fill="#7DD3A0" opacity=".8"/>
+      <circle cx="200" cy="170" r="56" fill="#2F8F5E" opacity=".85"/>
+      <circle cx="80" cy="170" r="36" fill="#42A777"/>
+      <circle cx="320" cy="170" r="36" fill="#42A777"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".25">
+      <circle cx="170" cy="62" r="16"/><circle cx="110" cy="122" r="12"/><circle cx="262" cy="70" r="12"/>
+    </g>
+    <g id="bt-leaves"></g>
+    <g id="bt-flowers"></g>
+  </g>
+</svg>

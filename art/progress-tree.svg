@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" class="art art-progress" role="img" aria-label="تقدّم الرحلة">
+  <!-- شريط التقدّم: غصن طويل يمتد من الجذع (يمين) لليسار وفيه ٥ أغصان صغيرة.
+       الكود يضيف كلاس done لكل غصن يكتمل، و current للغصن الحالي، ويحرّك pt-grow حسب التقدّم -->
+  <style>
+    .pt-grow{transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+    .pt-twig{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease-out .5s}
+    .pt-node.done .pt-twig{stroke-dashoffset:0}
+    .pt-bud{transform-box:fill-box;transform-origin:center;transition:opacity .3s}
+    .pt-node.current .pt-bud{animation:pt-pulse 1.4s ease-in-out infinite;fill:#C9A15A}
+    @keyframes pt-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.6}}
+    .pt-leaves{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.7,.5,1) 1s}
+    .pt-node.done .pt-leaves{transform:scale(1)}
+    .pt-node.done .pt-bud{opacity:0}
+    .pt-sway{transform-box:fill-box;transform-origin:50% 100%;animation:pt-sway 3s ease-in-out infinite}
+    .pt-node:nth-child(even) .pt-sway{animation-delay:-1.5s}
+    @keyframes pt-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+    @media (prefers-reduced-motion:reduce){.pt-sway,.pt-node.current .pt-bud{animation:none}}
+  </style>
+  <defs>
+    <g id="pt-cluster">
+      <ellipse cx="-6" cy="-3" rx="7" ry="4" transform="rotate(-35 -6 -3)" fill="#42A777"/>
+      <ellipse cx="6" cy="-4" rx="7" ry="4" transform="rotate(30 6 -4)" fill="#2F8F5E"/>
+      <ellipse cx="0" cy="-9" rx="4.5" ry="7" fill="#7DD3A0"/>
+      <circle cx="0" cy="-3" r="3.4" fill="#E0457B"/>
+      <circle cx="0" cy="-3" r="1.3" fill="#FBE3A0"/>
+    </g>
+  </defs>
+
+  <!-- الجذع والجذور -->
+  <path d="M326 62 C328 55 327 50 326 45" fill="none" stroke="#8A5A2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M316 62 Q326 55 336 62" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- الغصن الرئيسي: خلفية باهتة + غصن ينمو -->
+  <path d="M326 45 C286 39 252 50 206 44 C160 38 120 49 76 42 C52 39 34 40 14 38" fill="none" stroke="#D6C29C" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
+  <path class="pt-grow" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M326 45 C286 39 252 50 206 44 C160 38 120 49 76 42 C52 39 34 40 14 38" fill="none" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>
+
+  <g class="pt-nodes">
+    <g class="pt-node" data-n="1">
+      <circle class="pt-bud" cx="286" cy="41" r="6" fill="#CDBF9F"/>
+      <path class="pt-twig" pathLength="1" d="M286 42 Q284 28 274 17" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+      <g class="pt-leaves"><g class="pt-sway"><use href="#pt-cluster" x="274" y="18"/></g></g>
+    </g>
+    <g class="pt-node" data-n="2">
+      <circle class="pt-bud" cx="236" cy="46" r="6" fill="#CDBF9F"/>
+      <path class="pt-twig" pathLength="1" d="M236 46 Q238 32 248 20" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+      <g class="pt-leaves"><g class="pt-sway"><use href="#pt-cluster" x="248" y="21"/></g></g>
+    </g>
+    <g class="pt-node" data-n="3">
+      <circle class="pt-bud" cx="176" cy="41" r="6" fill="#CDBF9F"/>
+      <path class="pt-twig" pathLength="1" d="M176 41 Q172 28 162 17" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+      <g class="pt-leaves"><g class="pt-sway"><use href="#pt-cluster" x="162" y="18"/></g></g>
+    </g>
+    <g class="pt-node" data-n="4">
+      <circle class="pt-bud" cx="116" cy="45" r="6" fill="#CDBF9F"/>
+      <path class="pt-twig" pathLength="1" d="M116 45 Q118 31 128 19" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+      <g class="pt-leaves"><g class="pt-sway"><use href="#pt-cluster" x="128" y="20"/></g></g>
+    </g>
+    <g class="pt-node" data-n="5">
+      <circle class="pt-bud" cx="56" cy="41" r="6" fill="#CDBF9F"/>
+      <path class="pt-twig" pathLength="1" d="M56 41 Q52 27 42 15" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+      <g class="pt-leaves"><g class="pt-sway"><use href="#pt-cluster" x="42" y="16"/></g></g>
+    </g>
+  </g>
+</svg>

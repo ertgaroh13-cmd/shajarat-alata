@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 118" class="art art-meter" role="img" aria-label="مؤشر استهلاك الطاقة">
+  <!-- مؤشر الطاقة: الإبرة em-needle يدوّرها الكود من -80 (منخفض) إلى 80 (مرتفع) -->
+  <style>
+    .em-needle{transform-box:view-box;transform-origin:100px 100px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+    .em-bolt{transform-box:fill-box;transform-origin:center;animation:em-bolt 1.2s ease-in-out infinite}
+    @keyframes em-bolt{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    @media (prefers-reduced-motion:reduce){.em-bolt{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="em-arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42A777"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#E0453F"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#EADFCB" stroke-width="22" stroke-linecap="round"/>
+  <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#em-arc)" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#1E4659" stroke-width="2" opacity=".35">
+    <path d="M100 30 V38 M44 50 l6 6 M156 50 l-6 6 M28 92 h8 M172 92 h-8"/>
+  </g>
+  <path class="em-bolt" d="M104 44 L92 66 H101 L96 84 L112 60 H103 L108 44Z" fill="#C9A15A" stroke="#1E4659" stroke-width="1.6" stroke-linejoin="round"/>
+  <g class="em-needle" style="transform:rotate(80deg)">
+    <path d="M100 100 L96 98 L100 34 L104 98Z" fill="#1E4659"/>
+  </g>
+  <circle cx="100" cy="100" r="9" fill="#1E4659"/>
+  <circle cx="100" cy="100" r="3.5" fill="#FBE3A0"/>
+</svg>

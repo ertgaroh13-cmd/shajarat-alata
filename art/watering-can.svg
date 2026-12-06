@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 100" class="art art-can" role="img" aria-label="رشاش ماء">
+  <!-- رشاش الماء: الفوهة على اليسار -->
+  <path d="M86 30 C108 22 118 40 110 58" fill="none" stroke="#1E4659" stroke-width="7" stroke-linecap="round"/>
+  <path d="M86 30 C108 22 118 40 110 58" fill="none" stroke="#2F8F5E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 46 L12 22" stroke="#1E4659" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 46 L12 22" stroke="#42A777" stroke-width="6" stroke-linecap="round"/>
+  <path d="M2 12 L16 8 L20 26 L6 30Z" fill="#C9A15A" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round"/>
+  <g fill="#1E4659"><circle cx="8" cy="16" r="1.2"/><circle cx="12" cy="22" r="1.2"/><circle cx="14" cy="14" r="1.2"/></g>
+  <path d="M36 32 h60 v50 a10 10 0 0 1 -10 10 H46 a10 10 0 0 1 -10 -10Z" fill="#42A777" stroke="#1E4659" stroke-width="2.8" stroke-linejoin="round"/>
+  <rect x="32" y="26" width="68" height="10" rx="5" fill="#2F8F5E" stroke="#1E4659" stroke-width="2.4"/>
+  <path d="M46 44 v36" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  <path d="M62 58 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4Z" fill="#E0457B"/>
+</svg>

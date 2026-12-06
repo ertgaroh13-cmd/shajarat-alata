@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" class="art art-faucet" role="img" aria-label="صنبور يقطّر فوق كوب">
+  <!-- الغصن الأول: صنبور حزين يقطّر في كوب.
+       fc-handle: المقبض (الكود يدوّره) — fc-water: ماء الكوب — fc-drops: القطرات
+       حالات الأب: is-closed (صنبور مبسوط) / is-overflow (الكوب فاض) -->
+  <style>
+    .fc-tear{animation:fc-tear 1.8s ease-in infinite}
+    @keyframes fc-tear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+    .fc-happy{opacity:0}
+    .is-closed .fc-sad{opacity:0}.is-closed .fc-happy{opacity:1}
+    .fc-sad,.fc-happy{transition:opacity .3s}
+    .fc-hint{transform-box:view-box;transform-origin:120px 52px;animation:fc-hint 2s ease-in-out infinite}
+    @keyframes fc-hint{0%,100%{transform:rotate(0);opacity:.9}50%{transform:rotate(25deg);opacity:.5}}
+    .is-turning .fc-hint,.is-closed .fc-hint{display:none}
+    .fc-wave{animation:fc-wave 2.2s ease-in-out infinite}
+    @keyframes fc-wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+    .fc-splash{opacity:0}
+    .is-overflow .fc-splash{animation:fc-splash .9s ease-out}
+    @keyframes fc-splash{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(22px)}}
+    .fc-shine{transform-box:fill-box;transform-origin:center;opacity:0}
+    .is-closed .fc-shine{animation:fc-shine 1.2s ease-out}
+    @keyframes fc-shine{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:0;transform:scale(1.6) rotate(45deg)}}
+    @media (prefers-reduced-motion:reduce){.fc-tear,.fc-hint,.fc-wave{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="fc-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4EDF0"/><stop offset=".45" stop-color="#A9BCC3"/><stop offset="1" stop-color="#6F858D"/>
+    </linearGradient>
+    <linearGradient id="fc-waterG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FD3F5"/><stop offset="1" stop-color="#2B9BD1"/>
+    </linearGradient>
+    <clipPath id="fc-cupClip"><path d="M166 196 L234 196 L227 280 L173 280Z"/></clipPath>
+    <pattern id="fc-tiles" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#E6F3F1"/>
+      <path d="M0 .5H40M.5 0V40" stroke="#CFE4E1" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- جدار البلاط والمغسلة -->
+  <rect x="0" y="0" width="300" height="320" rx="26" fill="url(#fc-tiles)"/>
+  <path d="M0 284 H300 V294 a26 26 0 0 1 -26 26 H26 A26 26 0 0 1 0 294Z" fill="#C9D8DB"/>
+  <rect x="0" y="280" width="300" height="8" fill="#AFC3C7"/>
+
+  <!-- الماسورة -->
+  <rect x="0" y="86" width="104" height="22" fill="url(#fc-metal)"/>
+  <rect x="80" y="82" width="14" height="30" rx="3" fill="#8DA2A9"/>
+
+  <!-- الصنبور -->
+  <path d="M136 84 H196 a22 22 0 0 1 22 22 V124 H196 V112 a6 6 0 0 0 -6 -6 H136Z" fill="url(#fc-metal)" stroke="#5E737B" stroke-width="2"/>
+  <rect x="194" y="122" width="26" height="8" rx="3" fill="#5E737B"/>
+  <circle cx="120" cy="98" r="28" fill="url(#fc-metal)" stroke="#5E737B" stroke-width="2"/>
+  <ellipse cx="110" cy="86" rx="8" ry="5" fill="#FFFFFF" opacity=".6"/>
+
+  <!-- وجه الصنبور -->
+  <g class="fc-sad">
+    <path d="M106 92 q5 4 10 0 M124 92 q5 4 10 0" fill="none" stroke="#1E4659" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M112 110 q8 -6 16 0" fill="none" stroke="#1E4659" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="fc-tear" d="M108 98 q-3 5 0 7 q3 -2 0 -7Z" fill="#5BC0EB"/>
+  </g>
+  <g class="fc-happy">
+    <path d="M106 94 q5 -5 10 0 M124 94 q5 -5 10 0" fill="none" stroke="#1E4659" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M110 105 q10 9 20 0" fill="none" stroke="#1E4659" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="104" cy="104" rx="5" ry="3" fill="#E0457B" opacity=".5"/>
+    <ellipse cx="136" cy="104" rx="5" ry="3" fill="#E0457B" opacity=".5"/>
+  </g>
+
+  <!-- المقبض (يدور حول 120,52) -->
+  <rect x="114" y="56" width="12" height="16" rx="3" fill="#8DA2A9"/>
+  <g id="fc-handle" class="fc-handle">
+    <g transform="translate(120 52)">
+      <rect x="-30" y="-6" width="60" height="12" rx="6" fill="#2B9BD1" stroke="#1E4659" stroke-width="2"/>
+      <rect x="-6" y="-30" width="12" height="60" rx="6" fill="#2B9BD1" stroke="#1E4659" stroke-width="2"/>
+      <circle r="10" fill="#E6F3F1" stroke="#1E4659" stroke-width="2"/>
+      <circle r="4" fill="#E0457B"/>
+      <circle cx="-26" cy="0" r="3" fill="#FFFFFF" opacity=".7"/>
+    </g>
+  </g>
+  <circle id="fc-pivot" cx="120" cy="52" r="1" fill="none"/>
+
+  <!-- سهم يوضح اتجاه اللف -->
+  <g class="fc-hint" fill="none" stroke="#C9A15A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 26 A44 44 0 0 1 158 30"/>
+    <path d="M150 20 L159 31 L146 36"/>
+  </g>
+  <circle class="fc-shine" cx="120" cy="52" r="34" fill="none" stroke="#FBE3A0" stroke-width="5" stroke-dasharray="6 10"/>
+
+  <!-- الكوب والماء -->
+  <g clip-path="url(#fc-cupClip)">
+    <g id="fc-water-g">
+      <rect id="fc-water" x="160" y="278" width="80" height="10" fill="url(#fc-waterG)"/>
+      <g id="fc-wave-wrap"><path class="fc-wave" d="M156 278 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 v4 H156Z" fill="#9BE0F8"/></g>
+    </g>
+  </g>
+  <path d="M166 196 L234 196 L227 280 L173 280Z" fill="#FFFFFF" fill-opacity=".25" stroke="#1E4659" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M174 206 L178 268" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- خط «ممتلئ» -->
+  <path d="M168 208 H232" stroke="#E0457B" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
+
+  <!-- رذاذ الفيضان -->
+  <g class="fc-splash" fill="#5BC0EB">
+    <circle cx="164" cy="200" r="4"/><circle cx="236" cy="200" r="4"/><circle cx="158" cy="214" r="3"/><circle cx="242" cy="214" r="3"/>
+  </g>
+
+  <!-- القطرات (يضيفها الكود) -->
+  <g id="fc-drops"></g>
+</svg>

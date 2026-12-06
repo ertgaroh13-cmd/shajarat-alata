@@ -1,0 +1,145 @@
+/* =========================================================
+   تصميم ألعاب الأغصان الخمسة
+   ========================================================= */
+
+/* ---------- عناصر مشتركة ---------- */
+.stage-instr.is-new{animation:instr-pop .5s var(--ease-bounce)}
+@keyframes instr-pop{0%{transform:scale(.9);opacity:.3}100%{transform:none;opacity:1}}
+.stage > .stage-hint{
+  position:fixed;z-index:45;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);
+  width:max-content;max-width:min(92vw,520px);margin:0;text-align:center;font-weight:800;font-size:1.02rem;line-height:1.5;
+  padding:10px 18px;border-radius:18px;opacity:0;transform:translate(-50%,24px) scale(.92);
+  transition:opacity .3s, transform .4s var(--ease-bounce);pointer-events:none;box-shadow:0 12px 30px -10px rgba(30,70,89,.45);
+}
+.stage > .stage-hint.is-show{opacity:1;transform:translate(-50%,0)}
+.stage-hint.is-bad{background:#FDE7EE;color:#A3264F;border:2px solid rgba(224,69,123,.4)}
+.stage-hint.is-good{background:#E3F5EB;color:var(--vol-dark);border:2px solid rgba(66,167,119,.4)}
+.stage-hint.is-info{background:#E2F4F4;color:var(--sci-dark);border:2px solid rgba(0,138,137,.35)}
+.stage-hint.is-bad{animation:hint-shake .5s ease .1s}
+@keyframes hint-shake{25%{margin-left:-6px}75%{margin-left:6px}}
+.learn{margin-top:10px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:6px 14px;
+  font-weight:800;box-shadow:var(--shadow);border:2px solid rgba(0,138,137,.25);white-space:nowrap
+}
+.chip b{color:var(--sci);font-size:1.15rem}
+.chip.bump{animation:bump .3s var(--ease-bounce)}
+@keyframes bump{50%{transform:scale(1.08)}}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.meter{display:inline-block;width:80px;height:12px;background:#E6DCC8;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sci),var(--vol));border-radius:99px;transition:width .2s}
+.meter-label{font-size:.9rem;color:var(--ink-soft)}
+
+.draggable{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.is-dragging{cursor:grabbing;z-index:40;position:relative;filter:drop-shadow(0 12px 14px rgba(30,70,89,.3));transition:none!important;animation:none!important}
+.art-host svg{display:block;width:100%;height:auto}
+
+/* ---------- ١) الصنبور ---------- */
+.g-faucet{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.faucet-art{width:min(86vw,340px);border-radius:26px;box-shadow:var(--shadow)}
+.faucet-art svg{border-radius:26px}
+.fc-handle{transition:filter .2s}
+.fc-handle:hover{filter:brightness(1.1) drop-shadow(0 0 6px rgba(201,161,90,.8))}
+
+/* ---------- ٢) الفرز ---------- */
+.g-sort{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.sort-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,420px)}
+.sort-item{
+  aspect-ratio:1;border-radius:20px;background:var(--paper);box-shadow:var(--shadow);padding:10px;
+  border:2px solid rgba(201,161,90,.35);animation:item-in .6s var(--ease-bounce) var(--d) both, item-bob 3s ease-in-out calc(var(--d) * 3) infinite;
+}
+.sort-item:disabled{pointer-events:none}
+.sort-item.is-selected{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,90,.35),var(--shadow);scale:1.06}
+.si-art{display:block;width:100%;height:100%}
+.si-art svg{width:100%;height:100%}
+@keyframes item-in{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes item-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.sort-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,420px)}
+.sort-bin{border:0;background:transparent;padding:4px;display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:20px;transition:transform .2s var(--ease-bounce),background .2s;font-family:inherit}
+.sb-art{display:block;width:min(24vw,104px)}
+.sb-name{font-weight:900;font-size:1.05rem;margin-top:2px}
+.bin-plastic .sb-name{color:#22679C}.bin-paper .sb-name{color:#9A6C17}.bin-organic .sb-name{color:var(--vol-dark)}
+.sort-bin.is-over,.sort-bin.is-ready{background:rgba(201,161,90,.14)}
+.sort-bin.is-over{transform:scale(1.1)}
+.sort-bin.is-eat{animation:bin-glow .8s ease-out}
+@keyframes bin-glow{0%{box-shadow:0 0 0 0 rgba(201,161,90,.8)}100%{box-shadow:0 0 0 22px rgba(201,161,90,0)}}
+.sort-bin.is-no{animation:no-shake .45s}
+@keyframes no-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- ٣) الطاقة ---------- */
+.g-energy{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.class-art{width:min(92vw,520px);border-radius:24px;box-shadow:var(--shadow)}
+.class-art svg{border-radius:24px}
+.energy-panel{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:22px;padding:8px 16px;box-shadow:var(--shadow);border:2px solid rgba(201,161,90,.35)}
+.meter-art{width:120px}
+.energy-read{display:flex;flex-direction:column;line-height:1.3}
+.er-label{font-size:.9rem;color:var(--ink-soft);font-weight:700}
+.er-num{font-size:1.9rem;font-weight:900;color:var(--ink)}
+.er-off{font-size:.9rem;font-weight:700;color:var(--vol-dark)}
+
+/* ---------- ٤) العصفورة ---------- */
+.g-bird{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.bird-scene{position:relative;width:min(92vw,520px);aspect-ratio:360/300;border-radius:24px;box-shadow:var(--shadow)}
+.bs-art,.bs-art svg{width:100%;height:100%;display:block;border-radius:24px}
+.drop-zone{position:absolute;border-radius:20px;border:3px dashed transparent;display:flex;align-items:flex-end;justify-content:center;transition:background .2s,border-color .2s}
+.drop-zone span{font-weight:900;font-size:.95rem;background:rgba(255,251,243,.85);padding:1px 10px;border-radius:99px;margin-bottom:4px}
+.zone-sun{left:2%;width:44%;top:66%;height:32%}
+.zone-shade{left:56%;width:42%;top:68%;height:30%}
+.drop-zone.is-over{border-color:var(--gold);background:rgba(255,255,255,.3)}
+.drop-zone span{transition:opacity .4s}
+.is-done .drop-zone span{opacity:0}
+.bird{position:absolute;left:60%;top:50.5%;width:19%;transform:translate(-32%,-96%);pointer-events:none;z-index:3}
+.bird-inner{transition:transform .25s}
+.bird.is-flip .bird-inner{transform:scaleX(-1)}
+.dish-tray{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dish{width:110px;padding:6px;border-radius:20px;background:rgba(255,251,243,.7);border:2px dashed rgba(201,161,90,.6);animation:bob 2.4s ease-in-out infinite}
+.dish.is-dragging,.dish[data-locked]{background:transparent;border-color:transparent;animation:none}
+.tray-label{font-weight:800;color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- ٥) التربة والشتلة ---------- */
+.g-soil{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.soil-stage{display:flex;align-items:flex-end;justify-content:center;gap:18px;width:100%}
+.tube-wrap{position:relative;width:min(36vw,150px);aspect-ratio:120/280;flex:none;margin-top:96px;border-radius:0 0 80px 80px;transition:box-shadow .3s}
+.tube-wrap.is-over,.tube-wrap.is-ready{box-shadow:0 0 0 6px rgba(201,161,90,.3)}
+.tube-wrap.is-ready{animation:tube-pulse 1.6s ease-in-out infinite}
+@keyframes tube-pulse{50%{box-shadow:0 0 0 12px rgba(201,161,90,.12)}}
+.tube-inner{position:absolute;left:13.3%;right:13.3%;top:4.5%;bottom:5%;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:0 0 50% 50% / 0 0 17% 17%}
+.slot{position:relative;height:21%;flex:none;display:grid;place-items:center;overflow:hidden}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot.is-filled{animation:slot-drop .6s cubic-bezier(.3,1.4,.5,1)}
+.slot.is-filled::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:250% 100%;animation:btn-shine 1.4s ease-out .4s 1 both}
+@keyframes slot-drop{0%{transform:translateY(-260%);opacity:0}60%{opacity:1}100%{transform:none}}
+.slot-name{position:relative;z-index:1;color:#fff;font-weight:900;font-size:clamp(.72rem,3.2vw,.9rem);text-shadow:0 1px 3px rgba(0,0,0,.6);animation:pop-in .5s var(--ease-bounce) .5s both;white-space:nowrap}
+.tube-art{position:absolute;inset:0;pointer-events:none}
+.tube-art svg{width:100%;height:100%}
+.plant{position:absolute;left:5%;width:90%;bottom:79%;pointer-events:none;z-index:2}
+.plant[hidden]{display:none}
+.rain{position:absolute;left:0;right:0;bottom:85%;height:120px;pointer-events:none}
+.rain-drop{position:absolute;top:0;width:6px;height:10px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#5BC0EB}
+.soil-side{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.side-label{margin:0;font-weight:900;color:var(--ink-soft)}
+.layer-chips{display:flex;flex-direction:column;gap:10px}
+.layer-chip{width:min(38vw,170px);height:52px;border:3px solid var(--paper);border-radius:16px;padding:0;overflow:hidden;box-shadow:var(--shadow);background:#ccc;animation:item-in .5s var(--ease-bounce) both}
+.layer-chip:nth-child(2){animation-delay:.08s}.layer-chip:nth-child(3){animation-delay:.16s}.layer-chip:nth-child(4){animation-delay:.24s}
+.lc-art,.lc-art svg{display:block;width:100%;height:100%}
+.layer-chip.is-used{display:none}
+.tools{display:flex;flex-direction:column;gap:12px}
+.tools[hidden],.tool[hidden]{display:none}
+.tool{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid rgba(66,167,119,.4);background:var(--paper);border-radius:20px;padding:8px 14px;box-shadow:var(--shadow);font-family:inherit;color:var(--ink);animation:pop-in .5s var(--ease-bounce)}
+.tool > span{display:block;width:76px}
+.tool b{font-size:1rem}
+.tool-can > span{width:92px}
+.tree-counter{
+  display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--vol),var(--vol-dark));color:#fff;
+  border-radius:22px;padding:10px 22px;box-shadow:var(--shadow);transform:scale(.5);opacity:0;transition:.6s var(--ease-bounce)
+}
+.tree-counter[hidden]{display:none}
+.tree-counter.is-in{transform:none;opacity:1}
+.tc-ico{font-size:2rem;animation:bob 2s ease-in-out infinite}
+.tc-text{font-weight:800;font-size:1.1rem}
+.tc-num{font-size:2.1rem;font-weight:900;color:var(--gold-light)}
+
+@media (prefers-reduced-motion:reduce){
+  .sort-item,.dish,.layer-chip,.tool{animation:none!important}
+}

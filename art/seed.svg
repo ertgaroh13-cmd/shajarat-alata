@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 48 300 202" class="art art-seed" role="img" aria-label="بذرة صغيرة في التراب">
+  <!-- رسمة البذرة في التراب: تتنفّس وتتوهّج، وتنشقّ ويطلع منها برعم.
+       حالات يتحكم فيها الكود عبر كلاس على العنصر الأب: is-shaking / is-open / is-sprouting -->
+  <style>
+    .sd-seed{transform-box:fill-box;transform-origin:50% 100%;animation:sd-breathe 3.2s ease-in-out infinite}
+    @keyframes sd-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05,1.035)}}
+    .sd-glow{transform-box:fill-box;transform-origin:center;animation:sd-glow 3.2s ease-in-out infinite}
+    @keyframes sd-glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.88)}}
+    .sd-tuft{transform-box:fill-box;transform-origin:50% 100%;animation:sd-sway 2.6s ease-in-out infinite}
+    .sd-tuft.b{animation-delay:-1.2s}
+    @keyframes sd-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+    .sd-half{transform-box:fill-box;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+    .sd-left{transform-origin:100% 100%}
+    .sd-right{transform-origin:0% 100%}
+    .sd-face,.sd-seam{transition:opacity .25s}
+    .sd-sprout{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform 1s cubic-bezier(.25,1.5,.5,1)}
+    .sd-dirt{opacity:0;transform-box:fill-box;transform-origin:center}
+    .is-shaking .sd-seed{animation:sd-shake .5s linear}
+    @keyframes sd-shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+    .is-open .sd-seed{animation:none}
+    .is-open .sd-left{transform:translate(-10px,6px) rotate(-30deg)}
+    .is-open .sd-right{transform:translate(10px,6px) rotate(30deg)}
+    .is-open .sd-face,.is-open .sd-seam{opacity:0}
+    .is-open .sd-dirt{animation:sd-dirt .7s ease-out forwards}
+    .sd-dirt.d2{--dx:22px}.sd-dirt.d3{--dx:-14px}.sd-dirt.d4{--dx:16px}
+    @keyframes sd-dirt{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx,-24px),-30px)}}
+    .is-sprouting .sd-sprout{transform:scale(1)}
+    .is-sprouting .sd-glow{animation:sd-glow 1.6s ease-in-out infinite}
+    @media (prefers-reduced-motion:reduce){.sd-seed,.sd-glow,.sd-tuft{animation:none!important}}
+  </style>
+  <defs>
+    <radialGradient id="sd-glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FBE3A0" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#C9A15A" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#C9A15A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sd-bodyG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDB677"/>
+      <stop offset=".55" stop-color="#C07E43"/>
+      <stop offset="1" stop-color="#8A5A2B"/>
+    </linearGradient>
+    <radialGradient id="sd-soilG" cx="50%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#A9764B"/>
+      <stop offset="1" stop-color="#6B4428"/>
+    </radialGradient>
+    <linearGradient id="sd-leafG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8BDDA9"/>
+      <stop offset="1" stop-color="#2F8F5E"/>
+    </linearGradient>
+    <filter id="sd-wc" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="7"/>
+    </filter>
+  </defs>
+
+  <!-- التوهّج خلف البذرة -->
+  <ellipse class="sd-glow" cx="150" cy="135" rx="92" ry="82" fill="url(#sd-glowG)"/>
+
+  <!-- التراب من الخلف بستايل ألوان مائية -->
+  <ellipse cx="150" cy="202" rx="136" ry="44" fill="url(#sd-soilG)" filter="url(#sd-wc)"/>
+  <ellipse cx="128" cy="190" rx="88" ry="18" fill="#C4925F" opacity=".4"/>
+
+  <!-- عشب يتمايل -->
+  <g class="sd-tuft" fill="none" stroke="#42A777" stroke-width="4" stroke-linecap="round">
+    <path d="M44 196 q-4 -16 -12 -22"/><path d="M50 195 q0 -18 4 -26"/><path d="M56 197 q6 -12 14 -16"/>
+  </g>
+  <g class="sd-tuft b" fill="none" stroke="#2F8F5E" stroke-width="4" stroke-linecap="round">
+    <path d="M244 197 q-6 -12 -14 -16"/><path d="M250 195 q0 -18 -4 -26"/><path d="M256 196 q4 -16 12 -22"/>
+  </g>
+
+  <!-- البرعم (مخفي لين تنشق البذرة) -->
+  <g class="sd-sprout">
+    <path d="M150 174 C147 146 155 120 150 88" fill="none" stroke="#2F8F5E" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150 96 C130 70 106 76 100 86 C116 100 136 102 150 96Z" fill="url(#sd-leafG)"/>
+    <path d="M150 96 C134 88 118 86 104 87" fill="none" stroke="#DFF5E8" stroke-width="1.6" opacity=".8"/>
+    <path d="M150 90 C168 60 196 64 202 72 C188 90 166 96 150 90Z" fill="url(#sd-leafG)"/>
+    <path d="M150 90 C166 80 184 74 199 73" fill="none" stroke="#DFF5E8" stroke-width="1.6" opacity=".8"/>
+  </g>
+
+  <!-- البذرة: نصفين ينشقّون -->
+  <g class="sd-seed">
+    <g class="sd-half sd-left">
+      <path d="M150 94 C127 99 110 124 113 148 C116 167 131 177 150 177 L146 161 L153 148 L146 134 L153 120 L147 106Z" fill="url(#sd-bodyG)"/>
+      <path d="M130 112 C124 122 121 134 123 144" fill="none" stroke="#FFF3DC" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g class="sd-half sd-right">
+      <path d="M150 94 C173 99 190 124 187 148 C184 167 169 177 150 177 L146 161 L153 148 L146 134 L153 120 L147 106Z" fill="url(#sd-bodyG)"/>
+      <path d="M150 94 C173 99 190 124 187 148 C184 167 169 177 150 177" fill="none" stroke="#7A4E25" stroke-width="2" opacity=".35"/>
+    </g>
+    <path class="sd-seam" d="M147 106 L153 120 L146 134 L153 148 L146 161" fill="none" stroke="#7A4E25" stroke-width="1.6" stroke-linejoin="round" opacity=".35"/>
+    <g class="sd-face">
+      <path d="M134 139 q5 -5 10 0 M156 139 q5 -5 10 0" fill="none" stroke="#5A3519" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M143 151 q7 6 14 0" fill="none" stroke="#5A3519" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="130" cy="149" rx="6" ry="3.5" fill="#E0457B" opacity=".45"/>
+      <ellipse cx="170" cy="149" rx="6" ry="3.5" fill="#E0457B" opacity=".45"/>
+    </g>
+  </g>
+
+  <!-- حبيبات تراب تتطاير عند الانشقاق -->
+  <circle class="sd-dirt d1" cx="140" cy="172" r="3.5" fill="#8A5A2B"/>
+  <circle class="sd-dirt d2" cx="160" cy="172" r="3" fill="#8A5A2B"/>
+  <circle class="sd-dirt d3" cx="134" cy="175" r="2.5" fill="#A9764B"/>
+  <circle class="sd-dirt d4" cx="166" cy="175" r="2.5" fill="#A9764B"/>
+
+  <!-- حافة التراب الأمامية تغطي أسفل البذرة -->
+  <path d="M18 198 C58 174 108 169 150 171 C196 169 246 175 284 199 C252 240 56 242 18 198Z" fill="url(#sd-soilG)"/>
+  <path d="M40 192 C80 180 120 177 150 178" fill="none" stroke="#C4925F" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="96" cy="206" rx="6" ry="3.5" fill="#5A3519" opacity=".45"/>
+  <ellipse cx="206" cy="212" rx="8" ry="4" fill="#5A3519" opacity=".35"/>
+  <ellipse cx="170" cy="222" rx="4" ry="2.5" fill="#5A3519" opacity=".4"/>
+</svg>

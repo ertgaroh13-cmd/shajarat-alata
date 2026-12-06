@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="art art-item" role="img" aria-label="ورقة">
+  <!-- ورقة (مكانها: ورق) -->
+  <path d="M18 8 H50 L64 22 V72 H18Z" fill="#FFFFFF" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round" transform="rotate(-6 40 40)"/>
+  <path d="M50 8 V22 H64" fill="#E6EEF0" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round" transform="rotate(-6 40 40)"/>
+  <g stroke="#9FB7C0" stroke-width="2.4" stroke-linecap="round" transform="rotate(-6 40 40)">
+    <path d="M25 32 H56 M25 40 H56 M25 48 H50 M25 56 H54"/>
+  </g>
+  <path d="M27 22 h14" stroke="#E0457B" stroke-width="3" stroke-linecap="round" transform="rotate(-6 40 40)"/>
+</svg>

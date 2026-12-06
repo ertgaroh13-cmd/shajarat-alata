@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF3E4">
+  <meta name="description" content="شجرة العطاء: رحلة تفاعلية في العلوم والتطوّع">
+  <title>شجرة العطاء 🌱 علوم وتطوّع</title>
+  <link rel="icon" href="art/leaf.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/games.css?v=16">
+  <link rel="stylesheet" href="css/finale.css?v=16">
+  <link rel="stylesheet" href="css/dashboard.css?v=16">
+</head>
+<body>
+  <!-- خلفية: ألوان مائية + أوراق وأزهار تطفو -->
+  <div class="bg-wash" aria-hidden="true"></div>
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+
+  <!-- الشريط العلوي: شجرة التقدّم + زر الصوت -->
+  <header class="topbar">
+    <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5">
+      <span class="pt-art"></span>
+      <span class="pt-label">٠ / ٥</span>
+    </div>
+  </header>
+  <button id="mute-btn" class="mute-btn" type="button" aria-pressed="false" aria-label="كتم الصوت">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path class="mb-spk" d="M5 12h5l7-6v20l-7-6H5z"/>
+      <path class="mb-w1" d="M21 11.5a6 6 0 0 1 0 9"/>
+      <path class="mb-w2" d="M24.5 8a11 11 0 0 1 0 16"/>
+      <path class="mb-x" d="M21 12l8 8M29 12l-8 8"/>
+    </svg>
+  </button>
+
+  <main id="stage-root" class="stage-root">
+    <!-- 0) شاشة البداية -->
+    <section id="screen-start" class="screen start">
+      <div class="start-top">
+        <div class="logo" role="img" aria-label="شعار وزارة التعليم">
+          <img alt="" draggable="false">
+          <span class="logo-shine" aria-hidden="true"></span>
+        </div>
+
+        <div class="identity" aria-label="علوم وتطوّع">
+          <div class="id-icons">
+            <span class="id-ico id-sci" data-art="flask"></span>
+            <span class="id-ico id-leaf" data-art="leaf"></span>
+            <span class="id-ico id-vol" data-art="hand-heart"></span>
+          </div>
+          <span class="id-label">علوم وتطوّع</span>
+        </div>
+
+        <div class="app-title-wrap">
+          <h1 class="app-title shimmer-text">شجرة العطاء</h1>
+        </div>
+      </div>
+
+      <div class="seed-zone">
+        <div id="seed" class="seed tappable" data-art="seed" role="button" tabindex="0" aria-label="المسوا البذرة لنبدأ رحلة العطاء"></div>
+        <span class="tap-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <p class="start-hint">المسوا البذرة لنبدأ رحلة العطاء 🌱</p>
+    </section>
+  </main>
+
+  <noscript><p style="text-align:center;padding:2rem">يحتاج الموقع تفعيل JavaScript</p></noscript>
+
+  <script src="config.js?v=16"></script>
+  <script src="js/storage.js?v=16"></script>
+  <script src="js/storage-cloud.js?v=16"></script>
+  <script src="js/audio.js?v=16"></script>
+  <script src="js/art.js?v=16"></script>
+  <script src="js/fx.js?v=16"></script>
+  <script src="js/progress.js?v=16"></script>
+  <script src="js/drag.js?v=16"></script>
+  <script src="js/stages.js?v=16"></script>
+  <script src="js/games/s1-water.js?v=16"></script>
+  <script src="js/games/s2-recycle.js?v=16"></script>
+  <script src="js/games/s3-energy.js?v=16"></script>
+  <script src="js/games/s4-bird.js?v=16"></script>
+  <script src="js/games/s5-plant.js?v=16"></script>
+  <script src="js/certificate.js?v=16"></script>
+  <script src="js/finale.js?v=16"></script>
+  <script src="js/dashboard.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+</body>
+</html>

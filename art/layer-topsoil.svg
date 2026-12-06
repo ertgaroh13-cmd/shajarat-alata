@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" preserveAspectRatio="none" class="art art-layer" aria-hidden="true">
+  <!-- التربة السطحية: بنية وفيها جذور -->
+  <rect width="200" height="60" fill="#8A5A2B"/>
+  <g fill="none" stroke="#E8CFA4" stroke-width="2" stroke-linecap="round" opacity=".85">
+    <path d="M30 0 q-4 14 4 24 q6 8 0 20 M34 24 q10 4 14 14"/>
+    <path d="M110 0 q4 16 -4 26 q-6 10 2 22 M106 26 q-12 4 -16 14"/>
+    <path d="M172 0 q-6 12 2 22 M174 22 q8 6 10 16"/>
+  </g>
+  <g fill="#6B4428"><circle cx="60" cy="20" r="2.4"/><circle cx="80" cy="44" r="2.4"/><circle cx="140" cy="16" r="2.4"/><circle cx="150" cy="46" r="2.4"/><circle cx="14" cy="48" r="2.4"/></g>
+  <g fill="#A9764B"><circle cx="70" cy="32" r="1.8"/><circle cx="130" cy="40" r="1.8"/><circle cx="190" cy="30" r="1.8"/></g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" class="art art-scene" role="img" aria-label="يوم حار: شمس متوهجة وشجرة لها ظل">
+  <!-- الغصن الرابع: الخلفية (الشمس على اليسار، والشجرة وظلها على اليمين).
+       العصفورة وصحن الماء رسومات منفصلة فوقها -->
+  <style>
+    .bs-rays{transform-box:fill-box;transform-origin:center;animation:bs-spin 18s linear infinite}
+    @keyframes bs-spin{to{transform:rotate(360deg)}}
+    .bs-sun{transform-box:fill-box;transform-origin:center;animation:bs-glow 2.4s ease-in-out infinite}
+    @keyframes bs-glow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
+    .bs-heat path{animation:bs-heat 2s ease-in-out infinite}
+    .bs-heat path:nth-child(2){animation-delay:-.7s}.bs-heat path:nth-child(3){animation-delay:-1.4s}
+    @keyframes bs-heat{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-8px);opacity:.75}}
+    .bs-leaves{transform-box:fill-box;transform-origin:50% 100%;animation:bs-sway 4s ease-in-out infinite}
+    @keyframes bs-sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+    @media (prefers-reduced-motion:reduce){.bs-rays,.bs-sun,.bs-heat path,.bs-leaves{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="bs-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD58A"/><stop offset=".6" stop-color="#FFE9C2"/><stop offset="1" stop-color="#FFF4DE"/>
+    </linearGradient>
+    <radialGradient id="bs-sunG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF6C9"/><stop offset=".55" stop-color="#FFC94A"/><stop offset="1" stop-color="#F59E2B"/>
+    </radialGradient>
+    <radialGradient id="bs-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFD25E" stop-opacity=".7"/><stop offset="1" stop-color="#FFD25E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="300" rx="24" fill="url(#bs-sky)"/>
+
+  <!-- الشمس -->
+  <circle cx="72" cy="66" r="70" fill="url(#bs-halo)"/>
+  <g class="bs-rays" stroke="#F5A623" stroke-width="5" stroke-linecap="round">
+    <path d="M72 14 V2 M72 118 V130 M20 66 H8 M124 66 H136 M35 29 l-9 -9 M109 103 l9 9 M35 103 l-9 9 M109 29 l9 -9"/>
+  </g>
+  <g class="bs-sun">
+    <circle cx="72" cy="66" r="34" fill="url(#bs-sunG)"/>
+    <path d="M60 62 q4 -4 8 0 M76 62 q4 -4 8 0" stroke="#B5651D" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M64 74 q8 6 16 0" stroke="#B5651D" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- الأرض -->
+  <path d="M0 222 C70 214 150 220 220 216 C280 212 330 218 360 216 V276 a24 24 0 0 1 -24 24 H24 A24 24 0 0 1 0 276Z" fill="#E9C27A"/>
+  <path d="M0 236 C80 230 160 236 360 230" fill="none" stroke="#D9A85A" stroke-width="3" opacity=".6"/>
+
+  <!-- حرارة ترتفع فوق المنطقة المشمسة -->
+  <g class="bs-heat" fill="none" stroke="#F59E2B" stroke-width="3" stroke-linecap="round">
+    <path d="M40 228 q6 -8 0 -16 t0 -16"/><path d="M80 230 q6 -8 0 -16 t0 -16"/><path d="M120 228 q6 -8 0 -16 t0 -16"/>
+  </g>
+
+  <!-- ظل الشجرة -->
+  <ellipse cx="282" cy="250" rx="88" ry="22" fill="#5E7F5A" opacity=".35"/>
+
+  <!-- الشجرة -->
+  <path d="M276 250 C280 210 278 170 284 128 L300 128 C302 170 300 210 304 250Z" fill="#8A5A2B"/>
+  <path d="M286 140 C287 180 285 215 288 248" stroke="#A9764B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- الغصن اللي تجلس عليه العصفورة (طرفه عند 216,150) -->
+  <path d="M286 162 C262 158 240 150 212 152" stroke="#8A5A2B" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M236 152 q-6 -10 -16 -12" stroke="#8A5A2B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g class="bs-leaves">
+    <circle cx="292" cy="92" r="52" fill="#2F8F5E"/>
+    <circle cx="254" cy="112" r="34" fill="#42A777"/>
+    <circle cx="330" cy="112" r="34" fill="#42A777"/>
+    <circle cx="300" cy="62" r="34" fill="#55BC89"/>
+    <circle cx="270" cy="80" r="16" fill="#7DD3A0" opacity=".7"/>
+    <circle cx="318" cy="84" r="10" fill="#7DD3A0" opacity=".6"/>
+    <circle cx="246" cy="102" r="4" fill="#E0457B"/><circle cx="312" cy="54" r="4" fill="#E0457B"/><circle cx="336" cy="118" r="4" fill="#E0457B"/>
+  </g>
+  <path d="M236 152 l-4 -6 l6 2Z" fill="#42A777"/>
+</svg>

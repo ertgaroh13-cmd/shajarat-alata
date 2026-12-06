@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="art art-hand" role="img" aria-label="يد عطاء">
+  <!-- يد العطاء: كف مفتوحة وفوقها قلب ينبض -->
+  <style>
+    .hh-heart{transform-box:fill-box;transform-origin:50% 80%;animation:hh-beat 1.6s ease-in-out infinite}
+    @keyframes hh-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(.98)}45%{transform:scale(1.08)}}
+    @media (prefers-reduced-motion:reduce){.hh-heart{animation:none}}
+  </style>
+  <path class="hh-heart" d="M32 32 C26 28 19 23 19 16.5 A6.5 6.5 0 0 1 32 13.5 A6.5 6.5 0 0 1 45 16.5 C45 23 38 28 32 32Z" fill="#E0457B" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M24 16 a3 3 0 0 1 4 -2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M5 44 h8 c4 -3 9 -4 14 -2 l10 3 a3.5 3.5 0 0 1 -1.6 6.8 L27 50 M35.5 51.6 L49 44 a4 4 0 0 1 5.4 5.6 L42 58 c-3 2 -6 2.6 -10 2.2 L13 58 H5" fill="#F6CFA8" stroke="#1E4659" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="2" y="42" width="7" height="18" rx="2.5" fill="#42A777" stroke="#1E4659" stroke-width="2.4"/>
+</svg>

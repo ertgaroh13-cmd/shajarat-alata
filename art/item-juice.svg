@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="art art-item" role="img" aria-label="علبة عصير بلاستيك">
+  <!-- علبة عصير بلاستيكية (مكانها: بلاستيك) -->
+  <path d="M46 4 l-4 18" stroke="#E0457B" stroke-width="4" stroke-linecap="round"/>
+  <rect x="22" y="18" width="36" height="7" rx="3" fill="#FFFFFF" stroke="#1E4659" stroke-width="2.2"/>
+  <path d="M24 25 h32 l-4 47 a4 4 0 0 1 -4 3.6 H32 a4 4 0 0 1 -4 -3.6Z" fill="#E8F6FB" fill-opacity=".85" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M25.5 38 h29 l-2.8 33.4 a3 3 0 0 1 -3 2.6 H31.3 a3 3 0 0 1 -3 -2.6Z" fill="#F7A23B"/>
+  <circle cx="40" cy="54" r="8" fill="#FFFFFF" opacity=".9"/>
+  <circle cx="40" cy="54" r="4.5" fill="#F27C2B"/>
+  <path d="M40 49.5 q2 -3 4 -2" stroke="#42A777" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M30 30 v38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>

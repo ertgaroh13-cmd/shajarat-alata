@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70" class="art art-bird" role="img" aria-label="عصفورة">
+  <!-- عصفورة. حالات الأب: is-thirsty (تلهث) / is-flying (ترفرف) / is-drinking (تشرب) / is-happy -->
+  <style>
+    .bd-wing{transform-box:fill-box;transform-origin:80% 20%}
+    .is-flying .bd-wing{animation:bd-flap .18s ease-in-out infinite alternate}
+    @keyframes bd-flap{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
+    .bd-head{transform-box:view-box;transform-origin:30px 34px}
+    .is-drinking .bd-head{animation:bd-drink 1s ease-in-out infinite}
+    @keyframes bd-drink{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-38deg)}}
+    .bd-sweat{animation:bd-sweat 1.4s ease-in infinite}
+    @keyframes bd-sweat{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+    .bd-beak-open{display:none}
+    .is-thirsty .bd-beak-open{display:block;animation:bd-pant .5s steps(2) infinite}
+    @keyframes bd-pant{50%{opacity:0}}
+    .is-drinking .bd-sweat,.is-happy .bd-sweat,.is-flying .bd-sweat{display:none}
+    .bd-heart{opacity:0}
+    .is-happy .bd-heart{animation:bd-heart 1.6s ease-out infinite}
+    @keyframes bd-heart{0%{opacity:0;transform:translateY(4px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+    .bd-tail{transform-box:fill-box;transform-origin:0% 50%;animation:bd-tail 2s ease-in-out infinite}
+    @keyframes bd-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+    @media (prefers-reduced-motion:reduce){.bd-tail,.bd-sweat{animation:none}}
+  </style>
+  <!-- الذيل -->
+  <path class="bd-tail" d="M54 42 L76 34 L72 46 L78 52 L56 50Z" fill="#8A5A2B" stroke="#1E4659" stroke-width="2" stroke-linejoin="round"/>
+  <!-- الجسم -->
+  <ellipse cx="42" cy="44" rx="22" ry="16" fill="#C98B4E" stroke="#1E4659" stroke-width="2.2"/>
+  <ellipse cx="36" cy="50" rx="13" ry="9" fill="#F3DDBF"/>
+  <!-- الأرجل -->
+  <path d="M38 59 v8 M46 59 v8 M34 67 h8 M42 67 h8" stroke="#E07B39" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- الرأس -->
+  <g class="bd-head">
+    <circle cx="24" cy="30" r="13" fill="#C98B4E" stroke="#1E4659" stroke-width="2.2"/>
+    <path d="M17 22 q6 -6 14 -2" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="20" cy="28" r="3.2" fill="#1E4659"/><circle cx="19" cy="27" r="1.1" fill="#FFFFFF"/>
+    <ellipse cx="25" cy="35" rx="3.5" ry="2" fill="#E0457B" opacity=".5"/>
+    <path d="M12 30 L3 33 L12 35Z" fill="#F2A33A" stroke="#1E4659" stroke-width="1.6" stroke-linejoin="round"/>
+    <path class="bd-beak-open" d="M12 34 L4 38 L12 37Z" fill="#F2A33A" stroke="#1E4659" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="bd-sweat" d="M32 20 q-3 5 0 7 q3 -2 0 -7Z" fill="#5BC0EB"/>
+  </g>
+  <!-- الجناح -->
+  <path class="bd-wing" d="M58 38 C52 30 40 30 34 38 C40 50 52 50 58 38Z" fill="#8A5A2B" stroke="#1E4659" stroke-width="2" stroke-linejoin="round"/>
+  <path class="bd-heart" d="M40 10 C37 8 33 6 33 3 A2.5 2.5 0 0 1 38 2 A2.5 2.5 0 0 1 43 3 C43 6 41 8 40 10Z" fill="#E0457B"/>
+</svg>

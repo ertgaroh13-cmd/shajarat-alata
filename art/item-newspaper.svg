@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="art art-item" role="img" aria-label="جريدة">
+  <!-- جريدة (مكانها: ورق) -->
+  <g transform="rotate(5 40 40)">
+    <rect x="12" y="14" width="56" height="52" rx="3" fill="#F2EEE6" stroke="#1E4659" stroke-width="2.4"/>
+    <rect x="18" y="20" width="44" height="8" rx="2" fill="#1E4659"/>
+    <rect x="18" y="33" width="20" height="16" rx="2" fill="#9FB7C0"/>
+    <g stroke="#9C9384" stroke-width="2.2" stroke-linecap="round">
+      <path d="M43 35 H62 M43 41 H62 M43 47 H58 M18 55 H62 M18 60 H50"/>
+    </g>
+    <path d="M40 14 V66" stroke="#D9D2C4" stroke-width="1.5"/>
+  </g>
+</svg>

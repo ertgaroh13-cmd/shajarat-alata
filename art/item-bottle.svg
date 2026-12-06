@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="art art-item" role="img" aria-label="علبة بلاستيك">
+  <!-- علبة بلاستيك (مكانها: بلاستيك) -->
+  <rect x="33" y="6" width="14" height="9" rx="3" fill="#2B9BD1" stroke="#1E4659" stroke-width="2"/>
+  <path d="M34 15 h12 v6 c8 4 12 10 12 18 v28 a7 7 0 0 1 -7 7 H29 a7 7 0 0 1 -7 -7 V39 c0 -8 4 -14 12 -18Z" fill="#CDEEFA" fill-opacity=".85" stroke="#1E4659" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M24 46 h32 v10 H24Z" fill="#008A89"/>
+  <path d="M30 51 h20" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M29 28 c-2 3 -3 7 -3 11 v26" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>

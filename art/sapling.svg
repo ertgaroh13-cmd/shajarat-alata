@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 170" class="art art-sapling" role="img" aria-label="شتلة">
+  <!-- شتلة تكبر على مراحل: الكود يضيف للأب g1 / g2 / g3 / g4، و is-planted يخفي كتلة الجذور -->
+  <style>
+    .sp-part{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+    .g1 .sp-a,.g2 .sp-a,.g3 .sp-a,.g4 .sp-a{transform:scale(1)}
+    .g2 .sp-b,.g3 .sp-b,.g4 .sp-b{transform:scale(1)}
+    .g3 .sp-c,.g4 .sp-c{transform:scale(1)}
+    .g4 .sp-d{transform:scale(1)}
+    .sp-stem{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.35);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+    .g2 .sp-stem{transform:scaleY(.6)}.g3 .sp-stem,.g4 .sp-stem{transform:scaleY(1)}
+    .sp-root{transition:opacity .4s}
+    .is-planted .sp-root{opacity:0}
+    .sp-sway{transform-box:fill-box;transform-origin:50% 100%;animation:sp-sway 3s ease-in-out infinite}
+    @keyframes sp-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @media (prefers-reduced-motion:reduce){.sp-sway{animation:none}}
+  </style>
+  <ellipse class="sp-root" cx="60" cy="158" rx="22" ry="11" fill="#8A5A2B" stroke="#1E4659" stroke-width="2"/>
+  <g class="sp-sway">
+    <path class="sp-stem" d="M60 160 C58 120 62 80 60 30" fill="none" stroke="#2F8F5E" stroke-width="6" stroke-linecap="round"/>
+    <g class="sp-part sp-a">
+      <path d="M60 128 C46 112 30 116 26 124 C38 134 52 134 60 128Z" fill="#55BC89" stroke="#1E4659" stroke-width="1.6"/>
+      <path d="M60 124 C74 106 92 110 96 118 C84 130 70 130 60 124Z" fill="#42A777" stroke="#1E4659" stroke-width="1.6"/>
+    </g>
+    <g class="sp-part sp-b">
+      <path d="M60 96 C44 80 26 84 22 92 C34 104 50 104 60 96Z" fill="#42A777" stroke="#1E4659" stroke-width="1.6"/>
+      <path d="M60 92 C76 74 96 78 100 86 C88 100 72 100 60 92Z" fill="#55BC89" stroke="#1E4659" stroke-width="1.6"/>
+    </g>
+    <g class="sp-part sp-c">
+      <circle cx="60" cy="42" r="26" fill="#42A777" stroke="#1E4659" stroke-width="1.8"/>
+      <circle cx="40" cy="54" r="16" fill="#55BC89" stroke="#1E4659" stroke-width="1.6"/>
+      <circle cx="80" cy="54" r="16" fill="#55BC89" stroke="#1E4659" stroke-width="1.6"/>
+      <circle cx="52" cy="34" r="8" fill="#7DD3A0" opacity=".8"/>
+    </g>
+    <g class="sp-part sp-d" fill="#E0457B" stroke="#FFFFFF" stroke-width="1.5">
+      <circle cx="46" cy="32" r="5"/><circle cx="74" cy="40" r="5"/><circle cx="60" cy="58" r="5"/><circle cx="34" cy="56" r="4"/><circle cx="86" cy="58" r="4"/>
+    </g>
+  </g>
+</svg>

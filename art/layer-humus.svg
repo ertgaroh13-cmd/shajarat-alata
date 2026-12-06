@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" preserveAspectRatio="none" class="art art-layer" aria-hidden="true">
+  <!-- الدبال (الأعلى): داكن وغني بالمواد العضوية وبقايا الأوراق -->
+  <rect width="200" height="60" fill="#3B2818"/>
+  <g stroke="#1E140C" stroke-width="1">
+    <path d="M14 20 q8 -10 18 -4 q-6 10 -18 4Z" fill="#C2772F"/>
+    <path d="M60 40 q10 -8 20 0 q-10 8 -20 0Z" fill="#7A9A3A"/>
+    <path d="M104 14 q8 -8 18 -2 q-8 8 -18 2Z" fill="#B5651D"/>
+    <path d="M150 38 q10 -10 20 -2 q-10 10 -20 2Z" fill="#8FA94A"/>
+    <path d="M180 14 q6 -8 14 -2 q-6 6 -14 2Z" fill="#C2772F"/>
+  </g>
+  <path d="M30 48 l30 -6 M120 50 l26 -8" stroke="#6B4428" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#5A3E26"><circle cx="44" cy="28" r="2"/><circle cx="92" cy="30" r="2"/><circle cx="132" cy="28" r="2"/><circle cx="172" cy="52" r="2"/><circle cx="8" cy="40" r="2"/></g>
+</svg>
